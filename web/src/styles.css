@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/source-serif-4";
+
+@theme {
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+
+  --color-paper: #edf0f4;
+  --color-surface: #ffffff;
+  --color-ink: #122033;
+  --color-ink-soft: #4a586b;
+  --color-ink-faint: #7b889a;
+  --color-rule: #d3dae3;
+
+  --color-allow: #1f7a5c;
+  --color-nudge: #a86a0c;
+  --color-coach: #2447d6;
+  --color-block: #b42335;
+}
+
+:root {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2px solid var(--color-coach);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The one moment of motion: the decision band settling in when a request is opened. */
+@keyframes settle {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.settle { animation: settle 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }

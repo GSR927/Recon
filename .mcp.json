@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "recon": {
+      "command": "npx",
+      "args": ["tsx", "src/mcp/server.ts"],
+      "env": { "RECON_USER": "maya" }
+    }
+  }
+}
